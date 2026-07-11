@@ -15,6 +15,7 @@ import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedTodosRouteImport } from './routes/_authenticated.todos'
 import { Route as AuthenticatedTimetableRouteImport } from './routes/_authenticated.timetable'
+import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated.profile'
 import { Route as AuthenticatedNotesRouteImport } from './routes/_authenticated.notes'
 import { Route as AuthenticatedGpaRouteImport } from './routes/_authenticated.gpa'
 import { Route as AuthenticatedExamsRouteImport } from './routes/_authenticated.exams'
@@ -48,6 +49,11 @@ const AuthenticatedTodosRoute = AuthenticatedTodosRouteImport.update({
 const AuthenticatedTimetableRoute = AuthenticatedTimetableRouteImport.update({
   id: '/timetable',
   path: '/timetable',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
 const AuthenticatedNotesRoute = AuthenticatedNotesRouteImport.update({
@@ -86,6 +92,7 @@ export interface FileRoutesByFullPath {
   '/exams': typeof AuthenticatedExamsRoute
   '/gpa': typeof AuthenticatedGpaRoute
   '/notes': typeof AuthenticatedNotesRoute
+  '/profile': typeof AuthenticatedProfileRoute
   '/timetable': typeof AuthenticatedTimetableRoute
   '/todos': typeof AuthenticatedTodosRoute
 }
@@ -98,6 +105,7 @@ export interface FileRoutesByTo {
   '/exams': typeof AuthenticatedExamsRoute
   '/gpa': typeof AuthenticatedGpaRoute
   '/notes': typeof AuthenticatedNotesRoute
+  '/profile': typeof AuthenticatedProfileRoute
   '/timetable': typeof AuthenticatedTimetableRoute
   '/todos': typeof AuthenticatedTodosRoute
 }
@@ -112,6 +120,7 @@ export interface FileRoutesById {
   '/_authenticated/exams': typeof AuthenticatedExamsRoute
   '/_authenticated/gpa': typeof AuthenticatedGpaRoute
   '/_authenticated/notes': typeof AuthenticatedNotesRoute
+  '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/timetable': typeof AuthenticatedTimetableRoute
   '/_authenticated/todos': typeof AuthenticatedTodosRoute
 }
@@ -126,6 +135,7 @@ export interface FileRouteTypes {
     | '/exams'
     | '/gpa'
     | '/notes'
+    | '/profile'
     | '/timetable'
     | '/todos'
   fileRoutesByTo: FileRoutesByTo
@@ -138,6 +148,7 @@ export interface FileRouteTypes {
     | '/exams'
     | '/gpa'
     | '/notes'
+    | '/profile'
     | '/timetable'
     | '/todos'
   id:
@@ -151,6 +162,7 @@ export interface FileRouteTypes {
     | '/_authenticated/exams'
     | '/_authenticated/gpa'
     | '/_authenticated/notes'
+    | '/_authenticated/profile'
     | '/_authenticated/timetable'
     | '/_authenticated/todos'
   fileRoutesById: FileRoutesById
@@ -206,6 +218,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTimetableRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/profile': {
+      id: '/_authenticated/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AuthenticatedProfileRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/notes': {
       id: '/_authenticated/notes'
       path: '/notes'
@@ -250,6 +269,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedExamsRoute: typeof AuthenticatedExamsRoute
   AuthenticatedGpaRoute: typeof AuthenticatedGpaRoute
   AuthenticatedNotesRoute: typeof AuthenticatedNotesRoute
+  AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
   AuthenticatedTimetableRoute: typeof AuthenticatedTimetableRoute
   AuthenticatedTodosRoute: typeof AuthenticatedTodosRoute
 }
@@ -260,6 +280,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedExamsRoute: AuthenticatedExamsRoute,
   AuthenticatedGpaRoute: AuthenticatedGpaRoute,
   AuthenticatedNotesRoute: AuthenticatedNotesRoute,
+  AuthenticatedProfileRoute: AuthenticatedProfileRoute,
   AuthenticatedTimetableRoute: AuthenticatedTimetableRoute,
   AuthenticatedTodosRoute: AuthenticatedTodosRoute,
 }

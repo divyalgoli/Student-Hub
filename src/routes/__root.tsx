@@ -84,10 +84,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "StudentHub helps college students track attendance, assignments, notes, timetable, exams, to-dos, and GPA — with an AI study assistant, all in one place." },
       { name: "author", content: "StudentHub" },
       { property: "og:title", content: "StudentHub — Manage Your Academic Life" },
-      { property: "og:description", content: "One platform for attendance, assignments, notes, exams, GPA and an AI study assistant." },
+      { property: "og:description", content: "StudentHub helps college students track attendance, assignments, notes, timetable, exams, to-dos, and GPA — with an AI study assistant, all in one place." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "StudentHub — Manage Your Academic Life" },
+      { name: "twitter:description", content: "StudentHub helps college students track attendance, assignments, notes, timetable, exams, to-dos, and GPA — with an AI study assistant, all in one place." },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/YJc9HUBotBZmTHLDuGq3K3EACSC2/social-images/social-1783751850016-WhatsApp_Image_2026-07-11_at_12.06.19_PM.webp" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/YJc9HUBotBZmTHLDuGq3K3EACSC2/social-images/social-1783751850016-WhatsApp_Image_2026-07-11_at_12.06.19_PM.webp" },
     ],
     links: [
       {

@@ -115,8 +115,10 @@ function Dashboard() {
                 </div>
               </div>
             </Card>
-          ))}
-        </div>
+          </Link>
+        ))}
+      </div>
+
 
       {/* Low attendance warning */}
       {lowSubjects.length > 0 && (

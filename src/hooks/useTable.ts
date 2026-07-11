@@ -56,7 +56,7 @@ export function useTableMutations(table: TableName) {
         table === "profiles" ? values : { ...values, user_id: user?.id };
       const { data, error } = await supabase
         .from(table)
-        .insert(payload)
+        .insert(payload as never)
         .select()
         .single();
       if (error) throw error;
@@ -75,7 +75,7 @@ export function useTableMutations(table: TableName) {
     }) => {
       const { data, error } = await supabase
         .from(table)
-        .update(values)
+        .update(values as never)
         .eq("id", id)
         .select()
         .single();

@@ -16,6 +16,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedTodosRouteImport } from './routes/_authenticated.todos'
 import { Route as AuthenticatedTimetableRouteImport } from './routes/_authenticated.timetable'
 import { Route as AuthenticatedNotesRouteImport } from './routes/_authenticated.notes'
+import { Route as AuthenticatedGpaRouteImport } from './routes/_authenticated.gpa'
 import { Route as AuthenticatedExamsRouteImport } from './routes/_authenticated.exams'
 import { Route as AuthenticatedAttendanceRouteImport } from './routes/_authenticated.attendance'
 import { Route as AuthenticatedAssignmentsRouteImport } from './routes/_authenticated.assignments'
@@ -54,6 +55,11 @@ const AuthenticatedNotesRoute = AuthenticatedNotesRouteImport.update({
   path: '/notes',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedGpaRoute = AuthenticatedGpaRouteImport.update({
+  id: '/gpa',
+  path: '/gpa',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 const AuthenticatedExamsRoute = AuthenticatedExamsRouteImport.update({
   id: '/exams',
   path: '/exams',
@@ -78,6 +84,7 @@ export interface FileRoutesByFullPath {
   '/assignments': typeof AuthenticatedAssignmentsRoute
   '/attendance': typeof AuthenticatedAttendanceRoute
   '/exams': typeof AuthenticatedExamsRoute
+  '/gpa': typeof AuthenticatedGpaRoute
   '/notes': typeof AuthenticatedNotesRoute
   '/timetable': typeof AuthenticatedTimetableRoute
   '/todos': typeof AuthenticatedTodosRoute
@@ -89,6 +96,7 @@ export interface FileRoutesByTo {
   '/assignments': typeof AuthenticatedAssignmentsRoute
   '/attendance': typeof AuthenticatedAttendanceRoute
   '/exams': typeof AuthenticatedExamsRoute
+  '/gpa': typeof AuthenticatedGpaRoute
   '/notes': typeof AuthenticatedNotesRoute
   '/timetable': typeof AuthenticatedTimetableRoute
   '/todos': typeof AuthenticatedTodosRoute
@@ -102,6 +110,7 @@ export interface FileRoutesById {
   '/_authenticated/assignments': typeof AuthenticatedAssignmentsRoute
   '/_authenticated/attendance': typeof AuthenticatedAttendanceRoute
   '/_authenticated/exams': typeof AuthenticatedExamsRoute
+  '/_authenticated/gpa': typeof AuthenticatedGpaRoute
   '/_authenticated/notes': typeof AuthenticatedNotesRoute
   '/_authenticated/timetable': typeof AuthenticatedTimetableRoute
   '/_authenticated/todos': typeof AuthenticatedTodosRoute
@@ -115,6 +124,7 @@ export interface FileRouteTypes {
     | '/assignments'
     | '/attendance'
     | '/exams'
+    | '/gpa'
     | '/notes'
     | '/timetable'
     | '/todos'
@@ -126,6 +136,7 @@ export interface FileRouteTypes {
     | '/assignments'
     | '/attendance'
     | '/exams'
+    | '/gpa'
     | '/notes'
     | '/timetable'
     | '/todos'
@@ -138,6 +149,7 @@ export interface FileRouteTypes {
     | '/_authenticated/assignments'
     | '/_authenticated/attendance'
     | '/_authenticated/exams'
+    | '/_authenticated/gpa'
     | '/_authenticated/notes'
     | '/_authenticated/timetable'
     | '/_authenticated/todos'
@@ -201,6 +213,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedNotesRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/gpa': {
+      id: '/_authenticated/gpa'
+      path: '/gpa'
+      fullPath: '/gpa'
+      preLoaderRoute: typeof AuthenticatedGpaRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/exams': {
       id: '/_authenticated/exams'
       path: '/exams'
@@ -229,6 +248,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedAssignmentsRoute: typeof AuthenticatedAssignmentsRoute
   AuthenticatedAttendanceRoute: typeof AuthenticatedAttendanceRoute
   AuthenticatedExamsRoute: typeof AuthenticatedExamsRoute
+  AuthenticatedGpaRoute: typeof AuthenticatedGpaRoute
   AuthenticatedNotesRoute: typeof AuthenticatedNotesRoute
   AuthenticatedTimetableRoute: typeof AuthenticatedTimetableRoute
   AuthenticatedTodosRoute: typeof AuthenticatedTodosRoute
@@ -238,6 +258,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedAssignmentsRoute: AuthenticatedAssignmentsRoute,
   AuthenticatedAttendanceRoute: AuthenticatedAttendanceRoute,
   AuthenticatedExamsRoute: AuthenticatedExamsRoute,
+  AuthenticatedGpaRoute: AuthenticatedGpaRoute,
   AuthenticatedNotesRoute: AuthenticatedNotesRoute,
   AuthenticatedTimetableRoute: AuthenticatedTimetableRoute,
   AuthenticatedTodosRoute: AuthenticatedTodosRoute,
